@@ -12,39 +12,6 @@ Rufus Linux 是一个受 Rufus 启发的独立 Linux 移植版，用于检查、
 - **优化**：使用 `opt-level = "s"` + LTO + 单代码生成单元 + panic=abort + 彻底剥离符号的发布配置，在保持功能与安全模型不变的前提下缩减体积；同时补充了中文桌面入口与图标缓存刷新脚本。
 - 仅包含上游 AppImage 中已有的桌面程序与资源，**不含**任何特权助手或 polkit 策略；写入仍通过系统 `udisks2` 服务完成，安全模型与上游一致。
 
-## 安装
-
-### 方式一：.deb 安装包（Debian / Ubuntu 及其衍生版）
-
-```bash
-sudo apt install ./rufus-linux_1.0.1-1zhcn1_amd64.deb
-```
-
-或：
-
-```bash
-sudo dpkg -i rufus-linux_1.0.1-1zhcn1_amd64.deb
-sudo apt -f install   # 如有缺失依赖时自动补齐
-```
-
-安装后可在应用菜单中搜索 “Rufus Linux”，或在终端执行 `rufus-linux`。
-
-卸载：
-
-```bash
-sudo apt remove rufus-linux
-```
-
-### 方式二：压缩包（免安装，适用于任意 x86_64 Linux 发行版）
-
-```bash
-tar -xJf rufus-linux-1.0.1-zh_CN-x86_64.tar.xz
-cd rufus-linux-1.0.1-zh_CN-x86_64
-./install.sh          # 安装到当前用户（~/.local），无需 root
-```
-
-也可以直接运行目录中的 `./rufus-linux`，或执行 `sudo ./install.sh --system` 安装到系统目录 `/usr/local`（附带卸载脚本 `uninstall.sh`）。
-
 ## 运行依赖
 
 - 基础库：`libc6`、`libgcc-s1`
